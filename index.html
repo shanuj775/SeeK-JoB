@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeeK-JoB | Premium Career Intelligence Platform</title>
+    <!-- Premium Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for real-time labor market visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-cyber-dark lang-en">
+
+    <div class="app-container" style="flex-direction: column;">
+        
+        <!-- CONSOLIDATED TOP HEADER NAVIGATION -->
+        <header class="top-header">
+            <!-- Row 1: Brand + Controls -->
+            <div class="header-row-1">
+                <!-- Branding Section -->
+                <div class="brand-section" style="margin-bottom: 0;">
+                    <div class="brand-logo">S</div>
+                    <div class="brand-name">SeeK-JoB</div>
+                </div>
+                
+                <!-- Header Controls & Avatar -->
+                <div class="header-controls">
+                    <!-- Language Switcher -->
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" id="lang-en" onclick="setLanguage('en')">EN</button>
+                        <button class="lang-btn" id="lang-hi" onclick="setLanguage('hi')">हिंदी</button>
+                    </div>
+                    
+                    <!-- Theme Switcher -->
+                    <div class="theme-selector">
+                        <button class="theme-pill theme-pill-cyber active" id="theme-cyber" onclick="setTheme('cyber-dark')" title="Cyber Dark"></button>
+                        <button class="theme-pill theme-pill-oled" id="theme-oled" onclick="setTheme('oled-black')" title="OLED Black"></button>
+                        <button class="theme-pill theme-pill-bw" id="theme-bw" onclick="setTheme('black-white')" title="Minimalist B&W"></button>
+                        <button class="theme-pill theme-pill-arctic" id="theme-arctic" onclick="setTheme('arctic-light')" title="Arctic Light"></button>
+                    </div>
+
+                    <!-- Recruiter-Grade User Avatar -->
+                    <div class="header-profile" title="Shanu Kumar | Career Seeker">
+                        <div class="profile-avatar" id="user-avatar" style="width: 34px; height: 34px; font-size: 0.85rem; border-width: 2px;">SK</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Row 2: Navigation Links -->
+            <div class="header-row-2">
+                <nav class="top-nav">
+                    <button class="nav-item active" data-section="dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span data-i18n="nav_dashboard">Dashboard</span>
+                    </button>
+                    <button class="nav-item" data-section="advisor">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <span data-i18n="nav_advisor">AI Advisor</span>
+                    </button>
+                    <button class="nav-item" data-section="skills">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <span data-i18n="nav_skills">Skill Gap</span>
+                    </button>
+                    <button class="nav-item" data-section="trends">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span data-i18n="nav_trends">Market Trends</span>
+                    </button>
+                    <button class="nav-item" data-section="jobs">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span data-i18n="nav_jobs">Job Matcher</span>
+                    </button>
+                    <button class="nav-item" data-section="resume">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <span data-i18n="nav_resume">Resume Scorer</span>
+                    </button>
+                    <button class="nav-item" data-section="database">
+                        <i class="fa-solid fa-database"></i>
+                        <span data-i18n="nav_database">Database Logs</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-workspace">
+            
+            <!-- DYNAMIC PAGE HEADER BAR -->
+            <div class="page-title-bar">
+                <h1 id="page-title" data-i18n="title_dashboard">Career Intelligence Dashboard</h1>
+            </div>
+
+            <!-- SECTION: DASHBOARD -->
+            <section id="section-dashboard" class="content-section active">
+                <div class="grid-container">
+                    
+                    <!-- Welcome Profile & Settings -->
+                    <div class="glass-card col-8">
+                        <h2 class="card-title"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="dash_welcome">Welcome to SeeK-JoB</span></h2>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);" data-i18n="dash_intro">Configure your professional target role below. Our real-time analytics engine will map market demand, target salaries, and skill gaps dynamically.</p>
+                        
+                        <div class="grid-container" style="margin-bottom: 0;">
+                            <div class="col-6 career-selector-group">
+                                <label for="select-career" data-i18n="dash_select_role">Target Professional Role</label>
+                                <select id="select-career" class="custom-select" onchange="changeTargetRole(this.value)">
+                                    <option value="software-engineer">Software Engineer / सॉफ्टवेयर इंजीनियर</option>
+                                    <option value="data-scientist">AI Data Scientist / डेटा साइंटिस्ट</option>
+                                    <option value="product-manager">Product Lead / उत्पाद प्रबंधक</option>
+                                    <option value="ux-designer">UX/UI Designer / यूएक्स डिजाइनर</option>
+                                </select>
+                            </div>
+                            <div class="col-6 career-selector-group">
+                                <label for="input-user-name" data-i18n="dash_name_label">Your Profile Name</label>
+                                <input type="text" id="input-user-name" class="custom-select" value="Shanu Kumar" oninput="updateProfileName(this.value)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Health Score widget -->
+                    <div class="glass-card col-4">
+                        <h2 class="card-title"><i class="fa-solid fa-heart-pulse"></i> <span data-i18n="dash_health_score">Career Score</span></h2>
+                        <div class="score-widget">
+                            <svg class="gauge-svg">
+                                <circle class="gauge-bg" cx="75" cy="75" r="70" />
+                                <circle id="score-gauge-fill" class="gauge-fill" cx="75" cy="75" r="70" />
+                            </svg>
+                            <div class="score-text-overlay">
+                                <span class="score-number" id="dashboard-score-val">0%</span>
+                                <span class="score-rating" id="dashboard-score-rating" data-i18n="score_initializing">CALCULATING</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Metric counters row -->
+                <div class="grid-container">
+                    <div class="glass-card col-4">
+                        <div class="metric-container">
+                            <div>
+                                <span class="metric-value" id="metric-demand">High</span>
+                                <div class="metric-label" data-i18n="metric_market_demand">Market Hiring Demand</div>
+                            </div>
+                            <div class="metric-icon-wrap"><i class="fa-solid fa-fire"></i></div>
+                        </div>
+                    </div>
+                    <div class="glass-card col-4">
+                        <div class="metric-container">
+                            <div>
+                                <span class="metric-value" id="metric-salary">₹12.5L</span>
+                                <div class="metric-label" data-i18n="metric_avg_salary">Median Salary Range</div>
+                            </div>
+                            <div class="metric-icon-wrap"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        </div>
+                    </div>
+                    <div class="glass-card col-4">
+                        <div class="metric-container">
+                            <div>
+                                <span class="metric-value" id="metric-gaps">3 Skills</span>
+                                <div class="metric-label" data-i18n="metric_pending_gaps">Target Skills Pending</div>
+                            </div>
+                            <div class="metric-icon-wrap"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <!-- Advisor summary box -->
+                    <div class="glass-card col-8">
+                        <h3 class="card-title"><i class="fa-solid fa-envelope-open-text"></i> <span data-i18n="dash_advisor_insights">Advisor Briefing</span></h3>
+                        <p id="dashboard-advisor-summary" style="line-height: 1.6; color: var(--text-secondary); font-size: 0.95rem;">
+                            Loading intelligence reports...
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn-action-primary" onclick="switchSection('advisor')">
+                                <i class="fa-solid fa-comments"></i> <span data-i18n="dash_chat_btn">Ask AI Advisor</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Quick Stats breakdown -->
+                    <div class="glass-card col-4">
+                        <h3 class="card-title"><i class="fa-solid fa-bullseye"></i> <span data-i18n="dash_current_focus">Key Milestone</span></h3>
+                        <div class="roadmap-timeline" style="margin-top: 0.5rem;" id="dash-focus-milestone">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: AI ADVISOR CHAT -->
+            <section id="section-advisor" class="content-section">
+                <div class="glass-card col-12" style="padding: 0;">
+                    <div class="chat-wrapper">
+                        <div class="chat-header">
+                            <div class="chat-advisor-info">
+                                <div class="profile-avatar" style="width: 38px; height: 38px;">AI</div>
+                                <div>
+                                    <h4 style="font-weight:700; font-size: 0.95rem;" data-i18n="adv_name">Seeker AI Career Coach</h4>
+                                    <span style="font-size: 0.75rem; color: #10B981; display:flex; align-items:center; gap:4px;">
+                                        <span class="advisor-status-dot"></span> <span data-i18n="adv_status">Online | Context Ready</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="btn-mini-action" onclick="clearChatHistory()" style="background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); box-shadow: none;">
+                                <i class="fa-solid fa-trash-can"></i> <span data-i18n="adv_clear">Reset Session</span>
+                            </button>
+                        </div>
+                        
+                        <div class="chat-history" id="chat-conversation">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input-field" class="chat-field" placeholder="Ask about certifications, salary negotiation, resume tips..." onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                            <button class="btn-send" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-prompts-container" style="padding: 1.25rem 1.75rem;">
+                        <span style="font-size: 0.8rem; font-weight:600; color: var(--text-muted);" data-i18n="adv_suggestions">SUGGESTED QUESTIONS:</span>
+                        <div class="quick-prompts" id="advisor-prompt-pills">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: SKILL GAP ANALYZER -->
+            <section id="section-skills" class="content-section">
+                <div class="grid-container">
+                    <!-- Left: Checkbox skill selector -->
+                    <div class="glass-card col-6">
+                        <h3 class="card-title"><i class="fa-solid fa-square-check"></i> <span data-i18n="skills_my_skills">Mark Acquired Skills</span></h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;" data-i18n="skills_my_skills_sub">Check the skills you currently master. Unchecked skills are flagged as market gaps, adjusting your matching percentage.</p>
+                        
+                        <div id="skills-checkbox-grid" style="display:flex; flex-direction:column; gap:0.85rem;">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Skill Gap visualization and recommended paths -->
+                    <div class="glass-card col-6">
+                        <h3 class="card-title"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="skills_gap_radar">Gap Metrics & Learning Paths</span></h3>
+                        
+                        <div class="skill-bar-list" id="skills-progress-bars" style="margin-bottom: 2rem;">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <h3 class="card-title"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="skills_recommended_paths">Recommended Training</span></h3>
+                        <div id="skills-recommended-training">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: MARKET TRENDS -->
+            <section id="section-trends" class="content-section">
+                <div class="grid-container">
+                    <!-- Salary trend chart -->
+                    <div class="glass-card col-6">
+                        <h3 class="card-title"><i class="fa-solid fa-money-bill-trend-up"></i> <span data-i18n="trends_salary_dist">Salary Distribution Trend (Experience basis)</span></h3>
+                        <div style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="chart-salary-trend"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Hiring trajectory line chart -->
+                    <div class="glass-card col-6">
+                        <h3 class="card-title"><i class="fa-solid fa-cubes"></i> <span data-i18n="trends_hiring_growth">Hiring Velocity & Projection Index</span></h3>
+                        <div style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="chart-hiring-velocity"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <!-- Detailed Trends Breakdown -->
+                    <div class="glass-card col-12">
+                        <h3 class="card-title"><i class="fa-solid fa-building-circle-check"></i> <span data-i18n="trends_companies">Top Employers & Growth Catalysts</span></h3>
+                        <div class="table-wrapper">
+                            <table class="jobs-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_company">Company Name</th>
+                                        <th data-i18n="th_openings">Est. Open Postings</th>
+                                        <th data-i18n="th_growth">Annual Growth Rate</th>
+                                        <th data-i18n="th_top_skill">Most Requested Competency</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="market-companies-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: JOB MATCHING ENGINE -->
+            <section id="section-jobs" class="content-section">
+                <div class="glass-card col-12">
+                    <h3 class="card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="jobs_match_title">AI Job Fit Analytics</span></h3>
+                    <p style="color:var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="jobs_match_desc">The listings below are parsed automatically. Scores represent technical suitability. Bridge remaining gaps to reach 100% suitability!</p>
+                    
+                    <div class="table-wrapper">
+                        <table class="jobs-table">
+                            <thead>
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_job_role">Job Profile & Company</th>
+                                        <th data-i18n="th_match">Match Score</th>
+                                        <th data-i18n="th_missing">Pending Gaps</th>
+                                        <th data-i18n="th_salary">Offered Compensation</th>
+                                        <th data-i18n="th_action">Quick Apply</th>
+                                    </tr>
+                                </thead>
+                            </thead>
+                            <tbody id="job-matching-rows">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: RESUME OPTIMIZER -->
+            <section id="section-resume" class="content-section">
+                <div class="grid-container">
+                    <!-- Text submit area -->
+                    <div class="glass-card col-7">
+                        <h3 class="card-title"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="res_submit_title">Optimize Your Resume</span></h3>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom: 1rem;" data-i18n="res_submit_desc">Paste your raw resume details or professional experience bullet points below. Our analytical module parses keywords against current job markets.</p>
+                        
+                        <div class="resume-analyzer-layout">
+                            <div class="textarea-wrap">
+                                <textarea id="resume-text-input" class="resume-textbox" placeholder="Paste resume contents here... e.g. 'I am a Software Engineer experienced in Javascript, React, and building frontend apps...'"></textarea>
+                            </div>
+                            <div>
+                                <button class="btn-action-primary" onclick="scoreResumeText()">
+                                    <i class="fa-solid fa-laptop-code"></i> <span data-i18n="res_btn_score">Analyze Strength Score</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Scoring Dashboard -->
+                    <div class="glass-card col-5" id="resume-critique-panel">
+                        <h3 class="card-title"><i class="fa-solid fa-square-poll-vertical"></i> <span data-i18n="res_score_title">Analysis Scorecard</span></h3>
+                        
+                        <div id="resume-critique-empty" style="text-align:center; padding: 3rem 0; color:var(--text-muted);">
+                            <i class="fa-solid fa-file-circle-question" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p data-i18n="res_empty_msg">Paste your resume content and click Analyze to generate rating details.</p>
+                        </div>
+                        
+                        <div id="resume-critique-results" style="display: none;">
+                            <div class="score-circle-container">
+                                <div class="resume-score-gauge">
+                                    <svg class="gauge-svg" style="width:100px; height:100px;">
+                                        <circle class="gauge-bg" cx="50" cy="50" r="45" />
+                                        <circle id="resume-score-gauge-fill" class="gauge-fill" cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 283; stroke-width:8;" />
+                                    </svg>
+                                    <div class="resume-score-number" id="resume-score-val">0</div>
+                                </div>
+                                <div>
+                                    <h4 id="resume-eval-title" style="font-weight:700; font-size:1.1rem;">Good Start</h4>
+                                    <p id="resume-eval-summary" style="font-size: 0.8rem; color:var(--text-secondary); margin-top:0.25rem;">Needs essential structural keywords.</p>
+                                </div>
+                            </div>
+
+                            <div class="critique-list" id="resume-critique-bullets">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: METADATA ENGINE PERSISTENCE CONSOLE -->
+            <section id="section-database" class="content-section">
+                <div class="glass-card col-12">
+                    <h3 class="card-title"><i class="fa-solid fa-terminal"></i> <span data-i18n="db_console_title">Live SeeK-JoB Persisted Database Console</span></h3>
+                    <p style="color:var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.85rem;" data-i18n="db_console_desc">SeeK-JoB includes fully functioning offline database states. Below is the real-time serialized JSON memory inside the database storage, rendering dynamically as your profile updates.</p>
+                    
+                    <div class="console-wrapper" id="live-db-console">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; display: flex; gap:1rem;">
+                        <button class="btn-action-primary" onclick="resetDatabaseState()" style="background: var(--bg-primary); border: 1px solid #EF4444; color:#EF4444; box-shadow: none;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="db_btn_reset">Wipe Local Database</span>
+                        </button>
+                        <button class="btn-action-primary" onclick="exportDatabaseState()">
+                            <i class="fa-solid fa-file-arrow-down"></i> <span data-i18n="db_btn_export">Backup JSON File</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <!-- Main JS Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
